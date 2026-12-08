@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_07_173737) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_07_182008) do
   create_table "comments", force: :cascade do |t|
     t.text "content"
     t.string "commentable_type", null: false
@@ -55,6 +55,14 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_07_173737) do
     t.index ["student_id"], name: "index_enrollments_on_student_id"
   end
 
+  create_table "order_items", force: :cascade do |t|
+    t.string "name"
+    t.integer "order_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+  end
+
   create_table "orders", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -95,6 +103,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_07_173737) do
   add_foreign_key "employees", "employees", column: "manager_id"
   add_foreign_key "enrollments", "courses"
   add_foreign_key "enrollments", "students"
+  add_foreign_key "order_items", "orders"
   add_foreign_key "orders", "customers"
   add_foreign_key "profiles", "customers"
 end
