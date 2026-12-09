@@ -16,6 +16,11 @@ class Product < ApplicationRecord
    before_destroy :check_product
    after_destroy :show_message
 
+   after_commit :show_commit_message
+   after_rollback :show_rollback_message
+
+   before_save :check_product_price
+
    scope :cheap, ->{
     where("price < ?", 5000)
    }
@@ -56,5 +61,21 @@ class Product < ApplicationRecord
   def prepare_product
     self.name = name.strip if name.present?
   end
+
+  def show_commit_message
+    puts "Database transection comitted successfully"
+  end
+
+  def show_rollback_message
+  puts "Database transaction was rolled back!"
+end
+
+def check_product_price
+  if product <= 0 
+    puts "Product cannot be saved"
+
+    throw :abort
+  end
+end
 
 end
