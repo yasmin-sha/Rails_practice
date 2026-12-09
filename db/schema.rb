@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_07_182008) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_081248) do
   create_table "comments", force: :cascade do |t|
     t.text "content"
     t.string "commentable_type", null: false
@@ -36,6 +36,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_07_182008) do
     t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "age"
   end
 
   create_table "employees", force: :cascade do |t|
@@ -77,6 +78,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_07_182008) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "category"
+    t.boolean "active"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -96,6 +98,13 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_07_182008) do
 
   create_table "teachers", force: :cascade do |t|
     t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "name"
+    t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

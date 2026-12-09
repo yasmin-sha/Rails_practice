@@ -1,4 +1,20 @@
 class Customer < ApplicationRecord
+    validates :email,
+          format: {
+            with: /\A[\w.+-]+@[a-z\d-]+\.[a-z]{2,}\z/i,
+            message: "must be a valid email address"
+          }
+
+          validates :age,
+          numericality: {
+            only_integer: true,
+            greater_than_or_equal_to: 18,
+            less_than_or_equal_to: 60
+          }
+
+          validates :email, confirmation: true
+validates :email_confirmation, presence: true
+
   has_one :profile
 
   has_many :orders,
