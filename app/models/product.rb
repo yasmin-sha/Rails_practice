@@ -71,7 +71,7 @@ class Product < ApplicationRecord
 end
 
 def check_product_price
-  if product <= 0 
+ if price.present? && price <= 0
     puts "Product cannot be saved"
 
     throw :abort
