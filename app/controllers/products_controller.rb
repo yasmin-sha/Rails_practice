@@ -6,12 +6,13 @@ class ProductsController < ApplicationController
        else
        @products = Product.all
     end
+  end
     
     def new
     @product = Product.new
   end
 
-end
+
  def create
   puts "RECEIVED PARAMS: #{params.inspect}"
 
@@ -27,6 +28,23 @@ end
     render :index, status: :unprocessable_entity
   end
 end
+  def edit
+  @product = Product.find(params[:id])
+end
+
+def update
+    @product = Product.find(params[:id])
+
+    if @product.update(product_params)
+
+    redirect_to products_path, notice: "Product updated successfully!"
+  else
+    render :edit, status: :unprocessable_entity
+  end
+end
+
+
+
   private
 
   def product_params
