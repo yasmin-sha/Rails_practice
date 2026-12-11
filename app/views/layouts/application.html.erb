@@ -10,7 +10,23 @@
     <%= javascript_importmap_tags %>
   </head>
 
+  <header>
+  <h1>My Store</h1>
+
+  <%= yield :page_heading %>
+
+  <%= link_to "Products", products_path %>
+  
+</header>
+
   <body>
     <%= yield %>
+
   </body>
+
+
+  <footer>
+  <p>Copyright 2026</p>
+</footer>
+
 </html>
