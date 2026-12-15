@@ -1,0 +1,29 @@
+<h1>All Customers</h1>
+
+<%= link_to "Add New Customer", new_customer_path %>
+
+<hr>
+
+<% if @customers.any? %>
+
+  <% @customers.each do |customer| %>
+
+    <h3><%= customer.name %></h3>
+
+    <p>Email: <%= customer.email %></p>
+
+    <h4>Orders:</h4>
+
+    <% customer.orders.each do |order| %>
+      <p><%= order.product_name %></p>
+    <% end %>
+
+    <hr>
+
+  <% end %>
+
+<% else %>
+
+  <p>No customers found.</p>
+
+<% end %>

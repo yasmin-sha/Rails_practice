@@ -48,6 +48,6 @@ end
   private
 
   def product_params
-    params.require(:product).permit(:name, :price, :category)
+    params.require(:product).permit(:name, :price, :category,  :image)
   end
 end

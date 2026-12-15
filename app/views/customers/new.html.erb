@@ -1,0 +1,60 @@
+
+<h1>Create Customer and Order></h1>
+
+
+<%= form_with model: @customer do |form| %>
+
+<h3>Customer informatiom</h3>
+
+<div>
+<%= form.label :name %>
+<%= form.text_field :name %> 
+</div>
+
+<div>
+<%= form.label :email %>
+<%= form.email_field :email %>
+</div>
+
+<div>
+  <%= form.label :email_confirmation, "Confirm Email" %>
+  <%= form.email_field :email_confirmation %>
+</div>
+
+<div>
+  <%= form.label :age %>
+  <%= form.number_field :age %>
+</div>
+
+
+<h3>Order informatiom </h3>
+
+<%= form.fields_for :orders do |order_form| %>
+
+  <div>
+  <%= order_form.label :product_name %>
+  <%= order_form.text_field :product_name %>
+  </div>
+
+
+  <% end %>
+
+  <%= form.submit  "Create customer" %>
+
+  <% if @customer.errors.any? %>
+  <h3>Please fix these errors:</h3>
+
+  <% @customer.errors.full_messages.each do |message| %>
+    <p style="color: red;"><%= message %></p>
+  <% end %>
+
+  <% @customer.orders.each do |order| %>
+    <% order.errors.full_messages.each do |message| %>
+      <p style="color: red;"><%= message %></p>
+    <% end %>
+  <% end %>
+<% end %>
+
+
+   <% end %>
+
